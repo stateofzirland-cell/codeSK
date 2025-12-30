@@ -1,0 +1,588 @@
+#  ____  _     ___ _____ __  __ _____ _   _ _   _ 
+# |  _ \| |   / _ \_   _|  \/  | ____| \ | | | | |
+# | |_) | |  | | | || | | |\/| |  _| |  \| | | | |
+# |  __/| |__| |_| || | | |  | | |___| |\  | |_| |
+# |_|   |_____\___/ |_| |_|  |_|_____|_| \_|\___/                                                                                                                     
+                                                                                                                                           
+                                                                                                              
+#Thanks for using my script!
+
+#If you want to support me and want the premium version: https://chunkfactory.com/product/premium-plotmenu-german-english-custom-head-based-hex-color-support.4624/
+
+#plotmenu by Redbill
+#Watch My Other Skripts https://www.spigotmc.org/resources/authors/redbill.1876164/
+#Free support on Discord: https://discord.gg/rZSDt7xykb
+#version v5.9
+#ENGLISH CONFIG
+
+
+                          #--------------------------------------⚡BEGINN OF PLOTMENU SKRIPT⚡-------------------------------------- #
+                          
+                          
+
+options:
+    Filler: black stained glass pane  # Black glass panes for the filler
+
+# main menu
+command /plotmenu:
+    aliases: pmenu, pm
+    trigger:
+        wait 3 ticks
+        play sound "block.piston.extend" with volume 0.7 and pitch 1.0 to player  # Sound beim Öffnen des Menüs
+        open chest with 5 rows named "&x&0&0&6&D&B&C&lP&x&0&0&7&9&A&B&lL&x&0&0&8&5&9&9&lO&x&0&0&9&1&8&8&lT&x&0&0&9&E&7&6&lM&x&0&0&A&A&6&5&lE&x&0&0&B&6&5&3&lN&x&0&0&C&2&4&2&lU " to player
+        loop integers from 0 to 44:
+            format slot loop-number of player with black stained glass pane named "&r" to be unstealable
+            format slot loop-number of player with {@Filler} named "&r" to be unstealable
+        format slot 10 of player with repeater named "&8&l➜ &x&C&B&B&B&7&2&lP&x&C&C&A&4&6&4&ll&x&C&D&8&C&5&6&lo&x&C&E&7&5&4&7&lt &x&C&F&5&E&3&9&lF&x&D&0&4&6&2&B&ll&x&D&1&2&F&1&D&la&x&D&2&1&7&0&E&lg&x&D&3&0&0&0&0&ls " to close then run [make player execute command "/pflags"]
+        format slot 12 of player with iron door named "&8&l➜ &x&1&4&8&8&C&C&lP&x&1&7&7&D&C&9&ll&x&1&A&7&3&C&6&lo&x&1&D&6&8&C&2&lt &x&2&0&5&D&B&F&lL&x&2&2&5&2&B&C&li&x&2&5&4&8&B&9&ls&x&2&8&3&D&B&5&lt " to close then run [make player execute command "/plots"]
+        format slot 14 of player with command block named "&8&l➜ &x&F&F&0&0&0&0&lP&x&F&B&0&A&0&A&ll&x&F&8&1&4&1&4&lo&x&F&4&1&E&1&E&lt &x&F&1&2&8&2&8&lA&x&E&D&3&2&3&2&ld&x&E&9&3&C&3&C&lm&x&E&6&4&6&4&6&li&x&E&2&5&0&5&0&ln " to close then run [make player execute command "/padmin"]
+        format slot 30 of player with nether star named "&8&l➜ &x&F&F&F&3&2&F&lP&x&F&F&E&4&3&F&ll&x&F&F&D&5&4&F&lo&x&F&F&C&6&5&F&lt &x&F&F&B&7&6&F&lR&x&F&F&A&8&7&E&la&x&F&F&9&9&8&E&lt&x&F&F&8&A&9&E&li&x&F&F&7&B&A&E&ln&x&F&F&6&C&B&E&lg " to close then run [make player execute command "/prate"]
+        format slot 34 of player with smooth stone named "&8&l➜ &x&3&C&F&B&E&0&lP&x&3&D&E&E&C&C&ll&x&3&E&E&0&B&9&lo&x&3&F&D&3&A&5&lt &x&4&1&C&6&9&1&lW&x&4&2&B&8&7&D&la&x&4&3&A&B&6&A&ll&x&4&4&9&D&5&6&ll&x&4&5&9&0&4&2&ls " to close then run [make player execute command "/pwalls"]
+        format slot 28 of player with grass block named "&8&l➜ &x&0&0&E&9&2&F&lP&x&0&7&E&1&3&3&ll&x&0&D&D&8&3&8&lo&x&1&4&D&0&3&C&lt &x&1&B&C&7&4&1&lB&x&2&1&B&F&4&5&li&x&2&8&B&6&4&9&lo&x&2&E&A&E&4&E&lm&x&3&5&A&5&5&2&le " to close then run [make player execute command "/pbiome"]
+        format slot 32 of player with smooth stone slab named "&8&l➜ &x&3&C&F&B&E&0&lP&x&3&D&E&F&C&E&ll&x&3&E&E&3&B&D&lo&x&3&F&D&7&A&B&lt &x&4&0&C&B&9&A&lB&x&4&1&C&0&8&8&lo&x&4&2&B&4&7&7&lr&x&4&3&A&8&6&5&ld&x&4&4&9&C&5&4&le&x&4&5&9&0&4&2&lr " to close then run [make player execute command "/pborder"]
+        format slot 16 of player with anvil named "&8&l➜ &x&D&2&4&F&4&F&lP&x&C&3&5&C&5&B&ll&x&B&4&6&8&6&8&lo&x&A&5&7&5&7&4&lt &x&9&6&8&2&8&1&lE&x&8&6&8&E&8&D&lx&x&7&7&9&B&9&A&lt&x&6&8&A&8&A&6&lr&x&5&9&B&4&B&3&la&x&4&A&C&1&B&F&ls " to close then run [make player execute command "/pextras"]
+
+
+                          #--------------------------------------⭐PLOTBIOME⭐-------------------------------------- #
+
+
+# Biome Selection Menu with Permissions
+command /pbiome:
+    permission: pm.open.biome  # Permission required to open the biome menu
+    permission message: &b&lPLOT &8» &7You do not have permission to open the Menu  # English message when no permission
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player  # Sound for the Biome menu
+        open chest with 4 rows named "&x&0&0&E&9&2&F&lP&x&0&7&E&1&3&3&ll&x&0&D&D&8&3&8&lo&x&1&4&D&0&3&C&lt &x&1&B&C&7&4&1&lB&x&2&1&B&F&4&5&li&x&2&8&B&6&4&9&lo&x&2&E&A&E&4&E&lm&x&3&5&A&5&5&2&le " to player
+        loop integers from 0 to 35:
+            format slot loop-number of player with {@Filler} named "&r" to be unstealable
+
+        if player has permission "plot.biome.plains":
+            format slot 22 of player with grass block named "&8&l➜ &aPlains" to close then run [make player execute command "/plot biome plains"]
+        if player has permission "plot.biome.jungle":
+            format slot 11 of player with jungle sapling named "&8&l➜ &aJungle" to close then run [make player execute command "/plot biome jungle"]
+        if player has permission "plot.biome.snowy_taiga":
+            format slot 12 of player with snow block named "&8&l➜ &aSnowy Taiga" to close then run [make player execute command "/plot biome snowy_taiga"]
+        if player has permission "plot.biome.desert":
+            format slot 13 of player with sand named "&8&l➜ &aDesert" to close then run [make player execute command "/plot biome desert"]
+        if player has permission "plot.biome.mushroom_fields":
+            format slot 14 of player with red mushroom named "&8&l➜ &aMushroom Fields" to close then run [make player execute command "/plot biome mushroom_fields"]
+        if player has permission "plot.biome.birch_forest":
+            format slot 15 of player with birch sapling named "&8&l➜ &aBirch Forest" to close then run [make player execute command "/plot biome birch_forest"]
+        if player has permission "plot.biome.forest":
+            format slot 24 of player with oak sapling named "&8&l➜ &aOak Forest" to close then run [make player execute command "/plot biome forest"]
+        if player has permission "plot.biome.taiga":
+            format slot 21 of player with spruce sapling named "&8&l➜ &aTaiga" to close then run [make player execute command "/plot biome taiga"]
+        if player has permission "plot.biome.ocean":
+            format slot 23 of player with water bucket named "&8&l➜ &aOcean" to close then run [make player execute command "/plot biome ocean"]
+        if player has permission "plot.biome.nether_wastes":
+            format slot 20 of player with crimson fungus named "&8&l➜ &aNether" to close then run [make player execute command "/plot biome nether_wastes"]
+        
+        format slot 27 of player with stone button named "&c🔙" to close then run [make player execute command "/plotmenu"]
+                          #--------------------------------------⭐PLOTLIST⭐-------------------------------------- #
+
+
+#Plot List
+command /plots:
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player
+        open chest with 5 rows named "&x&1&4&8&8&C&C&lP&x&1&7&7&D&C&9&ll&x&1&A&7&3&C&6&lo&x&1&D&6&8&C&2&lt &x&2&0&5&D&B&F&lL&x&2&2&5&2&B&C&li&x&2&5&4&8&B&9&ls&x&2&8&3&D&B&5&lt " to player
+
+        # Setze alle Slots auf schwarze Glasscheiben
+        loop integers from 0 to 44:
+            if loop-number is not 36:
+                format slot loop-number of player with black stained glass pane named "&r" to be unstealable
+
+        #plot list
+
+        format slot 10 of player with iron door named "&7Plot &8&l➜ &f1" to close then run [make player execute command "/p h 1"]
+        format slot 11 of player with iron door named "&7Plot &8&l➜ &f2" to close then run [make player execute command "/p h 2"]
+        format slot 12 of player with iron door named "&7Plot &8&l➜ &f3" to close then run [make player execute command "/p h 3"]
+        format slot 13 of player with iron door named "&7Plot &8&l➜ &f4" to close then run [make player execute command "/p h 4"]
+        format slot 14 of player with iron door named "&7Plot &8&l➜ &f5" to close then run [make player execute command "/p h 5"]
+        format slot 15 of player with iron door named "&7Plot &8&l➜ &f6" to close then run [make player execute command "/p h 6"]
+        format slot 16 of player with iron door named "&7Plot &8&l➜ &f7" to close then run [make player execute command "/p h 7"]
+
+        format slot 19 of player with iron door named "&7Plot &8&l➜ &f8" to close then run [make player execute command "/p h 8"]
+        format slot 20 of player with iron door named "&7Plot &8&l➜ &f9" to close then run [make player execute command "/p h 9"]
+        format slot 21 of player with iron door named "&7Plot &8&l➜ &f10" to close then run [make player execute command "/p h 10"]
+        format slot 22 of player with iron door named "&7Plot &8&l➜ &f11" to close then run [make player execute command "/p h 11"]
+        format slot 23 of player with iron door named "&7Plot &8&l➜ &f12" to close then run [make player execute command "/p h 12"]
+        format slot 24 of player with iron door named "&7Plot &8&l➜ &f13" to close then run [make player execute command "/p h 13"]
+        format slot 25 of player with iron door named "&7Plot &8&l➜ &f14" to close then run [make player execute command "/p h 14"]
+
+        format slot 28 of player with iron door named "&7Plot &8&l➜ &f15" to close then run [make player execute command "/p h 15"]
+        format slot 29 of player with iron door named "&7Plot &8&l➜ &f16" to close then run [make player execute command "/p h 16"]
+        format slot 30 of player with iron door named "&7Plot &8&l➜ &f17" to close then run [make player execute command "/p h 17"]
+        format slot 31 of player with iron door named "&7Plot &8&l➜ &f18" to close then run [make player execute command "/p h 18"]
+        format slot 32 of player with iron door named "&7Plot &8&l➜ &f19" to close then run [make player execute command "/p h 19"]
+        format slot 33 of player with iron door named "&7Plot &8&l➜ &f20" to close then run [make player execute command "/p h 20"]
+        format slot 34 of player with iron door named "&7Plot &8&l➜ &f21" to close then run [make player execute command "/p h 21"]
+
+        # back
+        format slot 36 of player with stone button named "&c🔙" to close then run [make player execute command "/plotmenu"]
+
+
+                          #--------------------------------------⭐PLOTFLAGS⭐-------------------------------------- #
+
+command /pflags:
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player
+        open chest with 5 rows named "&x&C&B&B&B&7&2&lP&x&C&C&A&4&6&4&ll&x&C&D&8&C&5&6&lo&x&C&E&7&5&4&7&lt &x&C&F&5&E&3&9&lF&x&D&0&4&6&2&B&ll&x&D&1&2&F&1&D&la&x&D&2&1&7&0&E&lg&x&D&3&0&0&0&0&ls " to player
+
+        loop integers from 0 to 44:
+            format slot loop-number of player with {@Filler} named "&r" to be unstealable
+        
+            format slot 10 of player with elytra named "&fPlot Fly" with lore "&7" and "&8&l➜ &7Toggle flying on the plot." to be unstealable
+            format slot 19 of player with lime dye named "&a✅ &8&l➜ &aEnabled" with lore "&7" and "&8&l➜ &7Enable flying on the plot." to run [make player execute command "/plot flag set fly true"]
+            format slot 28 of player with gray dye named "&c❌ &8&l➜ &cDisabled" with lore "&7" and "&8&l➜ &7Disable flying on the plot." to run [make player execute command "/plot flag set fly false"]
+
+            format slot 14 of player with diamond sword named "&fPvP" with lore "&7" and "&8&l➜ &7Allow player vs. player combat." to be unstealable
+            format slot 23 of player with lime dye named "&a✅ &8&l➜ &aEnabled" with lore "&7" and "&8&l➜ &7Enable PvP on the plot." to run [make player execute command "/plot flag set pvp true"]
+            format slot 32 of player with gray dye named "&c❌ &8&l➜ &cDisabled" with lore "&7" and "&8&l➜ &7Disable PvP on the plot." to run [make player execute command "/plot flag set pvp false"]
+
+            format slot 12 of player with snow block named "&fSnow Melting" with lore "&7" and "&8&l➜ &7Allow snow to melt naturally." to be unstealable
+            format slot 21 of player with lime dye named "&a✅ &8&l➜ &aEnabled" with lore "&7" and "&8&l➜ &7Enable snow melting." to run [make player execute command "/plot flag set snow-melt true"]
+            format slot 30 of player with gray dye named "&c❌ &8&l➜ &cDisabled" with lore "&7" and "&8&l➜ &7Disable snow melting." to run [make player execute command "/plot flag set snow-melt false"]
+
+            format slot 16 of player with skeleton skull named "&fMob Damage" with lore "&7" and "&8&l➜ &7Allow mobs to deal damage." to be unstealable
+            format slot 25 of player with lime dye named "&a✅ &8&l➜ &aEnabled" with lore "&7" and "&8&l➜ &7Enable mob damage." to run [make player execute command "/plot flag set pve true"]
+            format slot 34 of player with gray dye named "&c❌ &8&l➜ &cDisabled" with lore "&7" and "&8&l➜ &7Disable mob damage." to run [make player execute command "/plot flag set pve false"]
+
+            format slot 15 of player with villager spawn egg named "&fVillager Interaction" with lore "&7" and "&8&l➜ &7Allow interacting with villagers." to be unstealable
+            format slot 24 of player with lime dye named "&a✅ &8&l➜ &aEnabled" with lore "&7" and "&8&l➜ &7Enable villager interaction." to run [make player execute command "/plot flag set villager-interact true"]
+            format slot 33 of player with gray dye named "&c❌ &8&l➜ &cDisabled" with lore "&7" and "&8&l➜ &7Disable villager interaction." to run [make player execute command "/plot flag set villager-interact false"]
+
+            format slot 11 of player with redstone named "&fRedstone Status" with lore "&7" and "&8&l➜ &7Allow redstone circuits to work." to be unstealable
+            format slot 20 of player with lime dye named "&a✅ &8&l➜ &aEnabled" with lore "&7" and "&8&l➜ &7Enable redstone on plot." to run [make player execute command "/plot flag set redstone true"]
+            format slot 29 of player with gray dye named "&c❌ &8&l➜ &cDisabled" with lore "&7" and "&8&l➜ &7Disable redstone on plot." to run [make player execute command "/plot flag set redstone false"]
+
+            format slot 13 of player with tnt named "&fExplosion" with lore "&7" and "&8&l➜ &7Allow explosions on the plot." to be unstealable
+            format slot 22 of player with lime dye named "&a✅ &8&l➜ &aEnabled" with lore "&7" and "&8&l➜ &7Enable explosions." to run [make player execute command "/plot flag set explosion true"]
+            format slot 31 of player with gray dye named "&c❌ &8&l➜ &cDisabled" with lore "&7" and "&8&l➜ &7Disable explosions." to run [make player execute command "/plot flag set explosion false"]
+
+
+
+        format slot 36 of player with stone button named "&c🔙" to close then run [make player execute command "/plotmenu"]
+
+
+
+                          #--------------------------------------⭐PLOTADMIN⭐-------------------------------------- #
+
+
+
+command /padmin:
+    permission: pm.open.admin  # Permission required to open the Admin Menu
+    permission message: &b&lPLOT &8» &7You do not have permission to open the Menu  # English message when no permission
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player  # Sound for the Admin Menu
+        open chest with 4 rows named "&x&F&F&0&0&0&0&lP&x&F&B&0&A&0&A&ll&x&F&8&1&4&1&4&lo&x&F&4&1&E&1&E&lt &x&F&1&2&8&2&8&lA&x&E&D&3&2&3&2&ld&x&E&9&3&C&3&C&lm&x&E&6&4&6&4&6&li&x&E&2&5&0&5&0&ln " to player
+        loop integers from 0 to 35:
+            format slot loop-number of player with {@Filler} named "&r" to be unstealable
+
+        # Back Button
+        format slot 27 of player with stone button named "&c🔙" to close then run [make player execute command "/plotmenu"]
+
+        # Empty slots with black glass
+        format slot 20 of player with black stained glass pane named " " to be unstealable
+        format slot 24 of player with black stained glass pane named " " to be unstealable
+
+        # Clear Plot
+        format slot 12 of player with barrier named "&4Clear Plot" with lore "&7" and "&8&l➜ &7Click here to remove" and "&7everything on the plot." to close then run [make player execute command "/plot clear"]
+
+        # Plot Backup
+        format slot 21 of player with book named "&6Plot Backup" with lore "&7" and "&8&l➜ &7Click here to backup" and "&7your plot." to close then run [make player execute command "/plot backup save"]
+
+        # Restore Last Backup
+        format slot 23 of player with ender chest named "&aRestore Last Backup" with lore "&7" and "&8&l➜ &7Click here to restore" and "&7your last backup." to close then run [make player execute command "/plot backup load 1"]
+
+        # Kick All Players from Plot
+        format slot 14 of player with stick named "&cKick All Players from Plot" with lore "&7" and "&8&l➜ &7Click here to kick" and "&7all players from your plot!" to close then run [make player execute command "/plot kick *"]
+
+
+                          #--------------------------------------⭐PLOTBORDER⭐-------------------------------------- #
+
+command /pborder:
+    permission: pm.open.border
+    permission message: &b&lPLOT &8» &7You do not have permission to open the Menu
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player
+        open chest with 5 rows named "&x&3&C&F&B&E&0&lP&x&3&D&E&F&C&E&ll&x&3&E&E&3&B&D&lo&x&3&F&D&7&A&B&lt &x&4&0&C&B&9&A&lB&x&4&1&C&0&8&8&lo&x&4&2&B&4&7&7&lr&x&4&3&A&8&6&5&ld&x&4&4&9&C&5&4&le&x&4&5&9&0&4&2&lr &8&l➜ &21" to player
+        wait 3 ticks
+        set {_skip::*} to 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 36 and 44
+        loop 45 times:
+            set {_i} to loop-number - 1
+            if {_skip::*} doesn't contain {_i}:
+                format slot {_i} of player with black stained glass pane named "&r" to be unstealable
+
+        # Border Blocks - (Slots 10-16)
+        if player has permission "plot.rand.polished_andesite":
+            format slot 10 of player with polished andesite named "&6Polished Andesite" to close then run [execute player command "/p set border polished_andesite"]
+        if player has permission "plot.rand.gold_block":
+            format slot 11 of player with gold block named "&6Gold Block" to close then run [execute player command "/p set border gold_block"]
+        if player has permission "plot.rand.netherite_block":
+            format slot 12 of player with netherite block named "&6Netherite Block" to close then run [execute player command "/p set border netherite_block"]
+        if player has permission "plot.rand.obsidian":
+            format slot 13 of player with obsidian named "&6Obsidian" to close then run [execute player command "/p set border obsidian"]
+        if player has permission "plot.rand.diamond_block":
+            format slot 14 of player with diamond block named "&6Diamond Block" to close then run [execute player command "/p set border diamond_block"]
+        if player has permission "plot.rand.emerald_block":
+            format slot 15 of player with emerald block named "&6Emerald Block" to close then run [execute player command "/p set border emerald_block"]
+        if player has permission "plot.rand.beacon":
+            format slot 16 of player with beacon named "&6Beacon" to close then run [execute player command "/p set border beacon"]
+
+        # Border Blocks - (Slots 19-25)
+        if player has permission "plot.rand.copper_block":
+            format slot 19 of player with copper block named "&6Copper Block" to close then run [execute player command "/p set border copper_block"]
+        if player has permission "plot.rand.basalt":
+            format slot 20 of player with basalt named "&6Basalt" to close then run [execute player command "/p set border basalt"]
+        if player has permission "plot.rand.smooth_quartz":
+            format slot 21 of player with smooth quartz named "&6Smooth Quartz" to close then run [execute player command "/p set border smooth_quartz"]
+        if player has permission "plot.rand.purpur_block":
+            format slot 22 of player with purpur block named "&6Purpur Block" to close then run [execute player command "/p set border purpur_block"]
+        if player has permission "plot.rand.crying_obsidian":
+            format slot 23 of player with crying obsidian named "&6Crying Obsidian" to close then run [execute player command "/p set border crying_obsidian"]
+        if player has permission "plot.rand.blue_ice":
+            format slot 24 of player with blue ice named "&6Blue Ice" to close then run [execute player command "/p set border blue_ice"]
+        if player has permission "plot.rand.deepslate_tiles":
+            format slot 25 of player with deepslate tiles named "&6Deepslate Tiles" to close then run [execute player command "/p set border deepslate_tiles"]
+
+        # Border Blocks –(Slots 28-34)
+        if player has permission "plot.rand.gilded_blackstone":
+            format slot 28 of player with gilded blackstone named "&6Gilded Blackstone" to close then run [execute player command "/p set border gilded_blackstone"]
+        if player has permission "plot.rand.end_stone_bricks":
+            format slot 29 of player with end stone bricks named "&6End Stone Bricks" to close then run [execute player command "/p set border end_stone_bricks"]
+        if player has permission "plot.rand.honey_block":
+            format slot 30 of player with honey block named "&6Honey Block" to close then run [execute player command "/p set border honey_block"]
+        if player has permission "plot.rand.warped_nylium":
+            format slot 31 of player with warped nylium named "&6Warped Nylium" to close then run [execute player command "/p set border warped_nylium"]
+        if player has permission "plot.rand.crimson_nylium":
+            format slot 32 of player with crimson nylium named "&6Crimson Nylium" to close then run [execute player command "/p set border crimson_nylium"]
+        if player has permission "plot.rand.lapis_block":
+            format slot 33 of player with lapis block named "&6Lapis Block" to close then run [execute player command "/p set border lapis_block"]
+        if player has permission "plot.rand.mossy_stone_bricks":
+            format slot 34 of player with mossy stone bricks named "&6Mossy Stone Bricks" to close then run [execute player command "/p set border mossy_stone_bricks"]
+
+        # Navigation:
+        format slot 36 of player with stone button named "&c🔙" to close then run [make player execute command "/plotmenu"]
+        format slot 44 of player with arrow named "&aNext Page" to close then run [make player execute command "/pborder2"]
+
+command /pborder2:
+    permission: pm.open.border
+    permission message: &b&lPLOT &8» &7You do not have permission to open the Menu
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player
+        open chest with 5 rows named "&x&3&C&F&B&E&0&lP&x&3&D&E&F&C&E&ll&x&3&E&E&3&B&D&lo&x&3&F&D&7&A&B&lt &x&4&0&C&B&9&A&lB&x&4&1&C&0&8&8&lo&x&4&2&B&4&7&7&lr&x&4&3&A&8&6&5&ld&x&4&4&9&C&5&4&le&x&4&5&9&0&4&2&lr &8&l➜ &22" to player
+        wait 3 ticks
+        # Define slots that should NOT be filled with glass panes
+        set {_skip::*} to 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 and 36
+        # Fill non-interactive slots with black stained glass pane
+        loop 45 times:
+            set {_i} to loop-number - 1
+            if {_skip::*} doesn't contain {_i}:
+                format slot {_i} of player with black stained glass pane named "&r" to be unstealable
+
+        # Border Blocks – (Slots 10-16)
+        if player has permission "plot.rand.smooth_stone":
+            format slot 10 of player with smooth stone named "&7Smooth Stone" to close then run [execute player command "/p set border smooth_stone"]
+        if player has permission "plot.rand.stone":
+            format slot 11 of player with stone named "&7Stone" to close then run [execute player command "/p set border stone"]
+        if player has permission "plot.rand.cobblestone":
+            format slot 12 of player with cobblestone named "&7Cobblestone" to close then run [execute player command "/p set border cobblestone"]
+        if player has permission "plot.rand.chiseled_stone_bricks":
+            format slot 13 of player with chiseled stone bricks named "&7Chiseled Stone Bricks" to close then run [execute player command "/p set border chiseled_stone_bricks"]
+        if player has permission "plot.rand.brick_block":
+            format slot 14 of player with stone bricks named "&7Stone Bricks" to close then run [execute player command "/p set border stone_bricks"]
+        if player has permission "plot.rand.mossy_cobblestone":
+            format slot 15 of player with mossy cobblestone named "&7Mossy Cobblestone" to close then run [execute player command "/p set border mossy_cobblestone"]
+        if player has permission "plot.rand.mossy_stone_bricks":
+            format slot 16 of player with mossy stone bricks named "&7Mossy Stone Bricks" to close then run [execute player command "/p set border mossy_stone_bricks"]
+
+        # Border Blocks – (Slots 19-25)
+        if player has permission "plot.rand.oak_planks":
+            format slot 19 of player with oak planks named "&7Oak Planks" to close then run [execute player command "/p set border oak_planks"]
+        if player has permission "plot.rand.spruce_planks":
+            format slot 20 of player with spruce planks named "&7Spruce Planks" to close then run [execute player command "/p set border spruce_planks"]
+        if player has permission "plot.rand.birch_planks":
+            format slot 21 of player with birch planks named "&7Birch Planks" to close then run [execute player command "/p set border birch_planks"]
+        if player has permission "plot.rand.jungle_planks":
+            format slot 22 of player with jungle planks named "&7Jungle Planks" to close then run [execute player command "/p set border jungle_planks"]
+        if player has permission "plot.rand.acacia_planks":
+            format slot 23 of player with acacia planks named "&7Acacia Planks" to close then run [execute player command "/p set border acacia_planks"]
+        if player has permission "plot.rand.dark_oak_planks":
+            format slot 24 of player with dark oak planks named "&7Dark Oak Planks" to close then run [execute player command "/p set border dark_oak_planks"]
+        if player has permission "plot.rand.crimson_planks":
+            format slot 25 of player with crimson planks named "&7Crimson Planks" to close then run [execute player command "/p set border crimson_planks"]
+
+        # Border Blocks – (Slots 28-34)
+        if player has permission "plot.rand.sandstone":
+            format slot 28 of player with sandstone named "&7Sandstone" to close then run [execute player command "/p set border sandstone"]
+        if player has permission "plot.rand.red_sandstone":
+            format slot 29 of player with red sandstone named "&7Red Sandstone" to close then run [execute player command "/p set border red_sandstone"]
+        if player has permission "plot.rand.quartz_block":
+            format slot 30 of player with quartz block named "&aQuartz Block" to close then run [execute player command "/p set border quartz_block"]
+        if player has permission "plot.rand.prismarine":
+            format slot 31 of player with prismarine named "&aPrismarine" to close then run [execute player command "/p set border prismarine"]
+        if player has permission "plot.rand.granite":
+            format slot 32 of player with granite named "&7Granite" to close then run [execute player command "/p set border granite"]
+        if player has permission "plot.rand.diorite":
+            format slot 33 of player with diorite named "&7Diorite" to close then run [execute player command "/p set border diorite"]
+        if player has permission "plot.rand.andesite":
+            format slot 34 of player with andesite named "&7Andesite" to close then run [execute player command "/p set border andesite"]
+
+        # Navigation:
+        format slot 36 of player with stone button named "&c🔙" to close then run [make player execute command "/pborder"]
+
+
+
+
+        
+        
+                           #--------------------------------------⭐PLOTRATE⭐-------------------------------------- #       
+        
+#plotrate menu               
+command /prate:
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player  # Sound when opening the menu
+        open chest with 4 rows named "&x&F&F&F&3&2&F&lP&x&F&F&E&4&3&F&ll&x&F&F&D&5&4&F&lo&x&F&F&C&6&5&F&lt &x&F&F&B&7&6&F&lR&x&F&F&A&8&7&E&la&x&F&F&9&9&8&E&lt&x&F&F&8&A&9&E&li&x&F&F&7&B&A&E&ln&x&F&F&6&C&B&E&lg " to player
+        
+        # Black glass panes
+        format slot 0 of player with black stained glass pane named " " to be unstealable
+        format slot 1 of player with black stained glass pane named " " to be unstealable
+        format slot 2 of player with black stained glass pane named " " to be unstealable
+        format slot 3 of player with black stained glass pane named " " to be unstealable
+        format slot 4 of player with black stained glass pane named " " to be unstealable
+        format slot 5 of player with black stained glass pane named " " to be unstealable
+        format slot 6 of player with black stained glass pane named " " to be unstealable
+        format slot 7 of player with black stained glass pane named " " to be unstealable
+        format slot 8 of player with black stained glass pane named " " to be unstealable
+        format slot 9 of player with black stained glass pane named " " to be unstealable
+        format slot 10 of player with black stained glass pane named " " to be unstealable
+        format slot 16 of player with black stained glass pane named " " to be unstealable
+        format slot 17 of player with black stained glass pane named " " to be unstealable
+        format slot 18 of player with black stained glass pane named " " to be unstealable
+        format slot 19 of player with black stained glass pane named " " to be unstealable
+        format slot 25 of player with black stained glass pane named " " to be unstealable
+        format slot 26 of player with black stained glass pane named " " to be unstealable
+        format slot 27 of player with black stained glass pane named " " to be unstealable
+        format slot 28 of player with black stained glass pane named " " to be unstealable
+        format slot 29 of player with black stained glass pane named " " to be unstealable
+        format slot 30 of player with black stained glass pane named " " to be unstealable
+        format slot 31 of player with black stained glass pane named " " to be unstealable
+        format slot 32 of player with black stained glass pane named " " to be unstealable
+        format slot 33 of player with black stained glass pane named " " to be unstealable
+        format slot 34 of player with black stained glass pane named " " to be unstealable
+        format slot 35 of player with black stained glass pane named " " to be unstealable
+        
+        # Plot Rating
+        format slot 11 of player with nether star named "&71 &8&l➜ &x&C&A&0&2&0&2⭐" to close then run [execute player command "/plot rate 1"]
+        format slot 12 of player with nether star named "&72 &8&l➜ &x&E&1&0&2&0&2⭐" to close then run [execute player command "/plot rate 2"]
+        format slot 13 of player with nether star named "&73 &8&l➜ &x&F&F&0&2&0&2⭐" to close then run [execute player command "/plot rate 3"]
+        format slot 14 of player with nether star named "&74 &8&l➜ &x&F&F&5&7&0&0⭐" to close then run [execute player command "/plot rate 4"]
+        format slot 15 of player with nether star named "&75 &8&l➜ &x&F&F&8&5&0&0⭐" to close then run [execute player command "/plot rate 5"]
+
+        format slot 20 of player with nether star named "&76 &8&l➜ &x&F&F&B&2&0&0⭐" to close then run [execute player command "/plot rate 6"]
+        format slot 21 of player with nether star named "&77 &8&l➜ &x&F&F&D&1&0&0⭐" to close then run [execute player command "/plot rate 7"]
+        format slot 22 of player with nether star named "&78 &8&l➜ &x&C&2&F&F&0&0⭐" to close then run [execute player command "/plot rate 8"]
+        format slot 23 of player with nether star named "&79 &8&l➜ &x&3&8&F&F&0&0⭐" to close then run [execute player command "/plot rate 9"]
+        format slot 24 of player with nether star named "&710 &8&l➜ &x&0&8&B&D&0&0⭐" to close then run [execute player command "/plot rate 10"]
+
+        # Back button to the main menu
+        format slot 27 of player with stone button named "&c🔙" to close then run [make player execute command "/plotmenu"]
+        
+        
+                           #--------------------------------------⭐CONSOLE⭐-------------------------------------- #       
+        
+        
+on load:
+    send "&8==========================================================" to console
+    send "&3  ____  _       _                              " to console
+    send "&3 |  _ \| | ___ | |_ _ __ ___   ___ _ __  _   _ " to console
+    send "&3 | |_) | |/ _ \| __| '_ ` _ \ / _ \ '_ \| | | |" to console
+    send "&3 |  __/| | (_) | |_| | | | | |  __/ | | | |_| |" to console
+    send "&3 |_|   |_|\___/ \__|_| |_| |_|\___|_| |_|\__,_|" to console
+    send "&7                                               " to console
+    send "&2    Thank you for using my plotmenu script⚡  " to console
+    send "&7                                               " to console
+    send "&8==========================================================" to console
+        
+        
+                                  #--------------------------------------⭐PLOTWALLS⭐-------------------------------------- #
+
+command /pwalls:
+    permission: pm.open.walls  # Permission required to open the Plot Walls Menu
+    permission message: &b&lPLOT &8» &7You do not have permission to open the Menu  # English message when no permission
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player  # Sound for the Plot Wand Menu
+        open chest with 5 rows named "&x&3&C&F&B&E&0&lP&x&3&D&E&E&C&C&ll&x&3&E&E&0&B&9&lo&x&3&F&D&3&A&5&lt &x&4&1&C&6&9&1&lW&x&4&2&B&8&7&D&la&x&4&3&A&B&6&A&ll&x&4&4&9&D&5&6&ll&x&4&5&9&0&4&2&ls " to player
+        wait 3 ticks
+        loop integers from 0 to 44:
+            if loop-number is not 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, and 40:
+                format slot loop-number of player with black stained glass pane named "&r" to be unstealable
+
+        # Walls in slots 10-16
+        if player has permission "plot.wand.glowstone":
+            format slot 10 of player with glowstone named "&6Glowstone" to close then run [execute player command "/plot set wall glowstone"]
+        if player has permission "plot.wand.oak_log":
+            format slot 11 of player with oak log named "&6Oak Log" to close then run [execute player command "/plot set wall oak_log"]
+        if player has permission "plot.wand.smooth_stone":
+            format slot 12 of player with smooth stone named "&6Smooth Stone" to close then run [execute player command "/plot set wall smooth_stone"]
+        if player has permission "plot.wand.deepslate_bricks":
+            format slot 13 of player with deepslate bricks named "&6Deepslate Bricks" to close then run [execute player command "/plot set wall deepslate_bricks"]
+        if player has permission "plot.wand.stone_bricks":
+            format slot 14 of player with stone bricks named "&6Stone Bricks" to close then run [execute player command "/plot set wall stone_bricks"]
+        if player has permission "plot.wand.ice":
+            format slot 15 of player with ice named "&6Ice" to close then run [execute player command "/plot set wall ice"]
+        if player has permission "plot.wand.lodestone":
+            format slot 16 of player with lodestone named "&6Lodestone" to close then run [execute player command "/plot set wall lodestone"]
+
+        # New walls in slots 19-25
+        if player has permission "plot.wand.bricks":
+            format slot 19 of player with netherite block named "&6Netherite Block" to close then run [execute player command "/plot set wall bricks"]
+        if player has permission "plot.wand.sandstone":
+            format slot 20 of player with sandstone named "&6Sandstone" to close then run [execute player command "/plot set wall sandstone"]
+        if player has permission "plot.wand.dark_prismarine":
+            format slot 21 of player with dark prismarine named "&6Dark Prismarine" to close then run [execute player command "/plot set wall dark_prismarine"]
+        if player has permission "plot.wand.nether_bricks":
+            format slot 22 of player with nether bricks block named "&6Nether Bricks" to close then run [execute player command "/plot set wall nether_bricks"]
+        if player has permission "plot.wand.quartz_block":
+            format slot 23 of player with quartz block named "&6Quartz Block" to close then run [execute player command "/plot set wall quartz_block"]
+        if player has permission "plot.wand.basalt":
+            format slot 24 of player with basalt named "&6Basalt" to close then run [execute player command "/plot set wall basalt"]
+        if player has permission "plot.wand.copper_block":
+            format slot 25 of player with copper block named "&6Copper Block" to close then run [execute player command "/plot set wall copper_block"]
+
+        # New walls in slots 28-34
+        if player has permission "plot.wand.amethyst_block":
+            format slot 28 of player with amethyst block named "&6Amethyst Block" to close then run [execute player command "/plot set wall amethyst_block"]
+        if player has permission "plot.wand.honeycomb_block":
+            format slot 29 of player with honeycomb block named "&6Honeycomb Block" to close then run [execute player command "/plot set wall honeycomb_block"]
+        if player has permission "plot.wand.tuff":
+            format slot 30 of player with tuff named "&6Tuff" to close then run [execute player command "/plot set wall tuff"]
+        if player has permission "plot.wand.mud_bricks":
+            format slot 31 of player with mud bricks named "&6Mud Bricks" to close then run [execute player command "/plot set wall mud_bricks"]
+        if player has permission "plot.wand.crimson_planks":
+            format slot 32 of player with crimson planks named "&6Crimson Planks" to close then run [execute player command "/plot set wall crimson_planks"]
+        if player has permission "plot.wand.warped_planks":
+            format slot 33 of player with warped planks named "&6Warped Planks" to close then run [execute player command "/plot set wall warped_planks"]
+        if player has permission "plot.wand.blackstone":
+            format slot 34 of player with blackstone named "&6Blackstone" to close then run [execute player command "/plot set wall blackstone"]
+
+        # navigation
+        format slot 36 of player with stone button named "&c🔙" to close then run [make player execute command "/plotmenu"]
+        format slot 44 of player with arrow named "&aNext Page" to close then run [make player execute command "/pwalls2"]
+
+command /pwalls2:
+    permission: pm.open.wall
+    permission message: &b&lPLOT &8» &7You do not have permission to open this menu!
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player
+        open chest with 5 rows named "&x&0&F&6&6&6&A&lP&x&0&F&7&6&7&2&ll&x&0&E&8&6&7&A&lo&x&0&E&9&6&8&2&lt &x&0&E&A&6&8&A&lW&x&0&E&B&6&9&2&la&x&0&D&C&6&9&A&ll&x&0&D&D&6&A&2&ld &8&l➜ &22" to player
+        wait 3 ticks
+        set {_skip::*} to 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 and 36
+        loop 45 times:
+            set {_i} to loop-number - 1
+            if {_skip::*} doesn't contain {_i}:
+                format slot {_i} of player with black stained glass pane named "&r" to be unstealable
+
+        # First row (Stone)
+        if player has permission "plot.wall.stone":
+            format slot 10 of player with stone named "&7Stone" to close then run [execute player command "/p set wall stone"]
+        if player has permission "plot.wall.smooth_stone":
+            format slot 11 of player with smooth stone named "&7Smooth Stone" to close then run [execute player command "/p set wall smooth_stone"]
+        if player has permission "plot.wall.stone_bricks":
+            format slot 12 of player with stone bricks named "&7Stone Bricks" to close then run [execute player command "/p set wall stone_bricks"]
+        if player has permission "plot.wall.bricks":
+            format slot 13 of player with bricks named "&7Bricks" to close then run [execute player command "/p set wall bricks"]
+        if player has permission "plot.wall.mossy_stone_bricks":
+            format slot 14 of player with mossy stone bricks named "&7Mossy Stone Bricks" to close then run [execute player command "/p set wall mossy_stone_bricks"]
+        if player has permission "plot.wall.cracked_stone_bricks":
+            format slot 15 of player with cracked stone bricks named "&7Cracked Stone Bricks" to close then run [execute player command "/p set wall cracked_stone_bricks"]
+        if player has permission "plot.wall.chiseled_stone_bricks":
+            format slot 16 of player with chiseled stone bricks named "&7Chiseled Stone Bricks" to close then run [execute player command "/p set wall chiseled_stone_bricks"]
+
+        # Second row (Wood)
+        if player has permission "plot.wall.oak_planks":
+            format slot 19 of player with oak planks named "&7Oak Planks" to close then run [execute player command "/p set wall oak_planks"]
+        if player has permission "plot.wall.spruce_planks":
+            format slot 20 of player with spruce planks named "&7Spruce Planks" to close then run [execute player command "/p set wall spruce_planks"]
+        if player has permission "plot.wall.birch_planks":
+            format slot 21 of player with birch planks named "&7Birch Planks" to close then run [execute player command "/p set wall birch_planks"]
+        if player has permission "plot.wall.jungle_planks":
+            format slot 22 of player with jungle planks named "&7Jungle Planks" to close then run [execute player command "/p set wall jungle_planks"]
+        if player has permission "plot.wall.acacia_planks":
+            format slot 23 of player with acacia planks named "&7Acacia Planks" to close then run [execute player command "/p set wall acacia_planks"]
+        if player has permission "plot.wall.dark_oak_planks":
+            format slot 24 of player with dark oak planks named "&7Dark Oak Planks" to close then run [execute player command "/p set wall dark_oak_planks"]
+        if player has permission "plot.wall.crimson_planks":
+            format slot 25 of player with crimson planks named "&7Crimson Planks" to close then run [execute player command "/p set wall crimson_planks"]
+
+        # Third row (Special Walls)
+        if player has permission "plot.wall.sandstone":
+            format slot 28 of player with sandstone named "&7Sandstone" to close then run [execute player command "/p set wall sandstone"]
+        if player has permission "plot.wall.red_sandstone":
+            format slot 29 of player with red sandstone named "&7Red Sandstone" to close then run [execute player command "/p set wall red_sandstone"]
+        if player has permission "plot.wall.quartz_block":
+            format slot 30 of player with quartz block named "&7Quartz Block" to close then run [execute player command "/p set wall quartz_block"]
+        if player has permission "plot.wall.nether_bricks":
+            format slot 31 of player with nether bricks named "&7Nether Bricks" to close then run [execute player command "/p set wall nether_bricks"]
+        if player has permission "plot.wall.deepslate_bricks":
+            format slot 32 of player with deepslate bricks named "&8Deepslate Bricks" to close then run [execute player command "/p set wall deepslate_bricks"]
+        if player has permission "plot.wall.blackstone":
+            format slot 33 of player with blackstone named "&7Blackstone" to close then run [execute player command "/p set wall blackstone"]
+        if player has permission "plot.wall.end_stone_bricks":
+            format slot 34 of player with end stone bricks named "&eEnd Stone Bricks" to close then run [execute player command "/p set wall end_stone_bricks"]
+
+        # Back Button
+        format slot 36 of player with stone button named "&c🔙 Back" to close then run [make player execute command "/pwand"]
+
+                                  #--------------------------------------⭐PLOTEXTRAS⭐-------------------------------------- #
+
+command /pextras:
+    permission: pm.open.extras
+    permission message: &b&lPLOT &8» &7You do not have permission to open the Menu
+    trigger:
+        wait 3 ticks
+        play sound "ui.button.click" with volume 0.5 and pitch 1 to player  # Sound for the menu
+        open chest with 4 rows named "&x&D&2&4&F&4&F&lP&x&C&3&5&C&5&B&ll&x&B&4&6&8&6&8&lo&x&A&5&7&5&7&4&lt &x&9&6&8&2&8&1&lE&x&8&6&8&E&8&D&lx&x&7&7&9&B&9&A&lt&x&6&8&A&8&A&6&lr&x&5&9&B&4&B&3&la&x&4&A&C&1&B&F&ls " to player
+
+        # Fill slots with black glass panes
+        loop integers from 0 to 35:
+            format slot loop-number of player with {@Filler} named "&r" to be unstealable
+
+        # Plot Weather (as a display only)
+        format slot 11 of player with water bucket named "&fPlot Weather" with lore "&7" and "&8&l➜ &7Set the Weather on your plot." to be unstealable 
+
+        # Rain and Sun options for Weather
+        format slot 10 of player with light blue candle named "&8&l➜ &7Rain" to close then run [make player execute command "/plot flag set weather rain"] if player has permission "plot.extras.rain"
+        format slot 12 of player with yellow candle named "&8&l➜ &7Sun" to close then run [make player execute command "/plot flag set weather clear"] if player has permission "plot.extras.sun"
+
+        # Plot Time (as a display only)
+        format slot 15 of player with clock named "&fPlot Time" with lore "&7" and "&8&l➜ &7Set the Time on your plot." to be unstealable 
+
+        # Day and Night options for Time
+        format slot 16 of player with lantern named "&8&l➜ &7Day" to close then run [make player execute command "/plot flag set time 1000"] if player has permission "plot.extras.day"  
+        format slot 14 of player with soul lantern named "&8&l➜ &7Night" to close then run [make player execute command "/plot flag set time 14000"] if player has permission "plot.extras.night"
+        
+        format slot 22 of player with paper named "&8&l➜ &7Plot Emptying" to close then run [make player execute command "/plot  set main air"] if player has permission "plot.extras.empty" 
+
+        # Back button
+        format slot 27 of player with stone button named "&c🔙" to close then run [make player execute command "/plotmenu"]
+
+
+                                  #--------------------------------------⭐RELOAD COMMAND⭐-------------------------------------- #
+
+command /pmreload:
+    trigger:
+        execute player command "/skript reload plotmenu_v5.9_en_.sk"      
+
+
+                           #--------------------------------------⚡END OF PLOTMENU SKRIPT⚡-------------------------------------- #
